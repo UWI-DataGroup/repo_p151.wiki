@@ -5,5 +5,8 @@ This is our repository for COVID-19 surveillance among the 20 members of CARICOM
 * Regional summary providing outbreak information for all 20 members in a single document
 * Regional summary visualising outbreak _hotspots_ using heatmaps
 * Set of slides with all graphics for use 
+
 All outputs are produced using Stata algorithms. 
+
+
 
