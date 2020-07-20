@@ -32,7 +32,7 @@ Every morning we post a written summary of the past 7 days for all CARICOM count
 
 <details><summary> 
 
-**Each Morning Summary of the past 7-days looks like this** </summary>
+**Each Morning Summary of the past 7-days looks something like this** </summary>
 
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_weekly_summary_20p_cropped.jpg)
 
@@ -44,11 +44,11 @@ The algorithm has two distinct blocks, and we summarise each of these blocks bel
 * __Block 2:__ Structuring and generating the daily briefing as a PDF file
 
 #### *Block 1: Final data preparation*<br>
-* Recording further metrics for use in the weekly summary (current day of the week, weekly change in cases and deaths, 
+* Recording further metrics for use in the weekly summary (current day of the week, weekly change in cases and deaths) 
 * Recording the number of CARICOM countries that had at least 1 case in past week. 
 
 #### *Block 2: Structuring the daily briefing as a PDF file*<br>
-Using the `putpdf` suite of commands, we format and generate a one-page PDF file for this weekly summary. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. An `if` and `elseif` structure is included in the `putpdf` commands to list each country (but only those countries) with 1 or more confirmed case in the past 7 days. Additional commentary is available in the algorithm itself. New PDF files are created each day using the following filename structure:
+Using the `putpdf` suite of commands, we format and generate a one-page PDF file for this weekly summary. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. An `if` and `elseif` structure is included in the `putpdf` commands to list each country (but only those countries) with 1 or more confirmed case in the past 7 days. Additional commentary is available in the algorithm itself. A new PDF file is created each day using the following filename structure:
 
 ```python
 ** Stata code to assign filename by iso code and by current date 
