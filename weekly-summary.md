@@ -4,7 +4,7 @@ Every morning we post a written summary of the past 7 days for all CARICOM count
 
 <details><summary> 
 
-**Countries and Territories with a Daily Surveillance Briefing**</summary>
+**Countries and Territories in the Daily 7-day Summary**</summary>
 
 | **ISO code** | **Country** | **CARICOM member type** |
 |----------|--------------------------------------------------------|-------|
@@ -35,7 +35,7 @@ Every morning we post a written summary of the past 7 days for all CARICOM count
 
 **Each Morning Summary of the past 7-days looks like this** </summary>
 
-![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_weekly_summary_20p.jpg)
+![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_weekly_summary_20p_cropped.jpg)
 
 </details>
 
