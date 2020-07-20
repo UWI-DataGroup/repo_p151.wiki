@@ -51,4 +51,30 @@ The regional briefing is structured as follows, with a separate section for the 
 
 </details>
 
+#### The Algorithm<br>
+The algorithm has three distinct blocks, and we summarise each of these blocks below:
+* __Block 1:__ Data preparation
+* __Block 2:__ Producing the graphics
+* __Block 3:__ Structuring the daily briefing as a PDF file
 
+#### *Block 1: Final data preparation*<br>
+* Confirmed cases are smoothed (3-day average)  
+* Several additional `global macros` are created for use in the automated PDF creation
+* The code is re-formatted using `reshape long` to enter into a subsequent `foreach` loop.
+* This `foreach` loop includes code block 2 (graphics creation).
+
+#### *Block 2: Producing the graphics*<br>
+Using the `foreach` loop, the algorithm produces _three_ graphs for each included country.
+   * _Graph 1_: Cumulative cases as a histogram, with overlaid smoothed curve. Linear scale.
+   * _Graph 2_: Cumulative deaths as a histogram, with overlaid smoothed curve. Linear scale.
+   * _Graph 3_: Growth rate of country, with background distribution of all other CARICOM countries. This growth rate displays the number of cases on a different scale (called a logarithm scale). This gives us the growth rate over time, and is good for comparing progress against other countries.The shaded region behind the country growth curve is the range of outbreak growth for the remaining countries and territories. There are 14 CARICOM member states and 6 UKOTS included in this briefing, so this shaded region includes 19 countries. This range is represented by percentiles (darker blue region represents 25th to 75th percentile, lighter blue region represents 5th to 95th percntiles). All curves and regions are 7-day smoothed averages. 
+
+#### *Block 3: Structuring the regional briefing as a PDF file*<br>
+Using the `putpdf` suite of commands, we format and generate a four-page PDF file for the CARICOM region, stratifying the briefing into the 14 full CARICOM members (pages 1 and 2 of the briefing) and the UKOTS (page 3 of the briefing). Note that Montserrat is included with the UKOTS, but is also a full CARICOM member. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. Additional commentary is available in the algorithm itself. A PDF file is created each day using the following filename structure:
+
+```python
+** Stata code to assign filename by iso code and by current date 
+local c_date = c(current_date)
+local date_string = subinstr("`c_date'", " ", "", .)
+putpdf save "`syncpath'/covid19_trajectory_regional_version5_`date_string'", replace
+```
