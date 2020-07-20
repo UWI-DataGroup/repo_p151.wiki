@@ -1,8 +1,7 @@
-Running the Surveillance
-We currently run the surveillance *every morning*, usually between 06:00 and 07:00 Eastern Standard Time. Contact Ian Hambleton (ian.hambleton@cavehill.uwi.edu) for more information on this process. The process is as follows. 
+We currently run the surveillance *every morning*, usually between 06:00 and 07:00 Eastern Standard Time. Contact Ian Hambleton (ian.hambleton@cavehill.uwi.edu) for more information on this process. The process is broadly as follows. 
 
 **1. Run Stata file:** `covidprofiles_run.do`<br>
-Run all code to produce daily briefings, regional briefing, regional heatmaps, weekly summary and presentation slides. This involves invoking a single Stata `do` file `covidprofiles_run.do` that in turn calls all other `do` files. The core of the do file is as follows:
+Run all code to produce daily briefings, regional briefing, regional heatmaps, weekly summary and presentation slides. This involves invoking a single Stata `do` file `covidprofiles_run.do` that in turn calls all other `do` files. The core of the `covidprofiles_run` do file is as follows:
 ```php
 ** LoadData
 do "`logpath'\covidprofiles_001_readdata_owid_v5"
@@ -20,7 +19,7 @@ do "`logpath'\covidprofiles_007_slides"
 do "`logpath'\covidprofiles_008_weeklysummary_v5"
 ```
 
-The `do` file `covidprofiles_001_readdata_owid_v5.do` includes the following code block, which checks for the existence of the latest COVID-19 source data. An error message is displayed if the latest data are not yet available, and the algorithm stops.
+The first `do` file to be called  (`covidprofiles_001_readdata_owid_v5.do`) includes the following code block, which checks for the existence of the latest COVID-19 source data. An error message is displayed if the latest data are not yet available, and the algorithm stops. If this error message occurs, simply re-run `covidprofiles_run.do` at intervals - perhaps every 30 minutes - until the data are available and the error message is no longer displayed.
 
 ```php
 ** Does data for latest data exist?
@@ -52,7 +51,7 @@ Since early April, Prof Hambleton has been auto-generating a new folder on his P
    * *Weekly summary:* `covidprofiles_008_weeklysummary_v5.do`<br>
    * *Presentation slides:* `covidprofiles_007_slides.do`<br>
 
-The code for folder auto-generation can be found in the header of these `do` files. The code for *01 country_summaries* is presented below. For regional reports, create a parent folder as *02 regional_summaries*. For presentations, create parent folder as *03 presentations*. For weekly summaries, create parent folder as *05 weekly summary*. Ideally, the folders will be linked to an online file repository, such as Google Drive, MS OneDrive, or similar. The files can then be copied from this location and uploaded to the [COVID-19 surveillance website](https://moodle.caribdata.org/lms/).
+The code for folder auto-generation can be found in the header of these `do` files. The code for *01 country_summaries* is presented below. For regional reports, create a parent folder as *02 regional_summaries*. For presentations, create parent folder as *03 presentations*. For weekly summaries, create parent folder as *04 weekly summary*. Ideally, the folders will be linked to an online file repository, such as Google Drive, MS OneDrive, or similar. The files can then be copied from this location and uploaded to the [COVID-19 surveillance website](https://moodle.caribdata.org/lms/).
 
 ```php
 ** ! Record today's date 
@@ -66,19 +65,19 @@ The code for folder auto-generation can be found in the header of these `do` fil
 ```
 
 **3. Surveillance maintenance / housekeeping**<br>
-Certain aspects of the code must be monitored, and updated from time to time to keep the code clean and current. I would recommend doing this housekeeping once a week, perhaps on the same before the weekly email is sent (so each Wednesday as the email is sent each Thursday morning - see below for more information on this weekly email). Weekly housekeeping jobs include:
+Certain aspects of the code must be monitored, and updated from time to time to keep the code clean and current. I would recommend doing this housekeeping once a week, perhaps on the day before the weekly email is sent (so each Wednesday, as the email is sent each Thursday morning - see below for more information on this weekly email). Weekly housekeeping jobs include:
 
 | **Job** | **Applies to** | Description |
 |--------|----------|----------|
 | Country Y-axis values| `covidprofiles_004_country_v5.do`| The growth curve graphic including international comparators includes pre-specified y-axis  values that may occassionally need updating. This can be adapted in the `do` file `graph twoway` command (after the comment *Graphic 2* |
-| Heatmap X-axis dates| `covidprofiles_006_region2_v5.do`| Heatmap includes latest available date on far-right of x-axis. This latest date increases by 1-day each morning. From time to time, add an extra date onto x-axis to keep appropriate date spacing between dates (10-day or 1-month spacing depending on heatmap) |
+| Heatmap X-axis dates| `covidprofiles_006_region2_v5.do`| Each heatmap includes latest available date on far-right of x-axis. This latest date increases by 1-day each morning. From time to time, add an extra date onto the x-axis to keep appropriate date spacing between dates (10-day or 1-month spacing depending on heatmap) |
 | Heatmap legends| `covidprofiles_006_region2_v5.do`| The heatmap legends may from time to time need updating to best reflect the numbers in those countries with the highest numbers of reported cases and deaths. These legends can be adapted within the `heatplot` commands. |
-| Weekly Summary  | `covidprofiles_008_weeklysummary_v5.do` | Much of this weekly summary is automated, and this was originally done to semi-automate the email circulation each Thursday. However, the interpretation will need updating from time to time, and I recommend that you read the weekly summary each week (suggest each Wednesday) to assess whether it needs alteration |
+| Weekly Summary  | `covidprofiles_008_weeklysummary_v5.do` | Much of this weekly summary is automated, and this was originally created to semi-automate the email circulation each Thursday. However, the interpretation will need updating from time to time, and I recommend that you read the weekly summary each week (suggest each Wednesday) to assess whether it needs alteration |
 
 
 
 **4. Weekly email to COVID-19 email circulation**<br>
-Each Thursday, an email should be sent to a circulation of personnel from UWI, CDEMA, CARPHA, PAHO< CARICOM and elsewhere. People on this list are all involved in some way in the regional response. Professor Hambleton has been sending this email since early April, and will forward a broad outline of the email. Each week, the text in the weekly summary PDF can be pasted into the email as a summary of the COVID-19 outbreak across the CARICOM members over the past 7 days. A copy of the email from early July is below.
+Each Thursday, an email should be sent to a circulation of personnel from UWI, CDEMA, CARPHA, PAHO, CARICOM and elsewhere. People on this list are all involved in some way in the regional response. Professor Hambleton has been sending this email since early April. Each week, the text in the weekly summary PDF can be pasted into the email as a summary of the COVID-19 outbreak across the CARICOM members over the past 7 days. A copy of the email from early July is below.
 
 <details><summary> 
 
