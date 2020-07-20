@@ -8,14 +8,12 @@ The data preparation for our COVID-19 regional surveillance takes place as three
 
 **1. Importing Data**<br>
 Stata file: `covidprofiles_001_readdata_owid_v5.do`<br>
-Filepath: `X:\OneDrive - The University of the West Indies\repo_datagroup\repo_p151\covidprofiles_run.do`<br>
 
-We import data directly from three sources (OWID, ECDC, Johns Hopkins). This direct importation ensures that the latest data are always available at each new run of the algorithms. We use `python` code embedded in our Stata algorithm for much of this importation process. The data are collated each morning, primarily by the ECDC of the European Union. See [Data Sources](https://github.com/UWI-DataGroup/repo_p151/wiki/Data-Sources "Data Sources") for details of these data sources. This external ECDC data update is generally completed by 10:00 Central European Time each day. Our algorithm checks that the latest data are available before continuing - an error message is displayed if the latest data are not yet available, and the algorithm stops.<br>
+We import data directly from three sources (OWID, ECDC, Johns Hopkins). This direct importation ensures that the latest data are always available at each new run of the algorithms. We use `python` code embedded in our Stata algorithm for much of this importation process. The data are collated each morning, primarily by the ECDC of the European Union. See [Data Sources](https://github.com/UWI-DataGroup/repo_p151/wiki/Data-Sources "Data Sources") for details of these data sources. This external ECDC data update is generally completed by 10:00 Central European Time each day. Our algorithm checks that the latest data are available before continuing - an error message is displayed if the latest data are not yet available, and the algorithm stops. Prof Hambleton has been running the code between 06:00 and 07:00 Eastern Standard Time, and only occassionally is the source data not available by this time.<br>
 <br>
 
 **2. Data Restrictions**<br>
 Stata file: `covidprofiles_002_initialprep_v5.do`<br>
-Filepath: `X:\OneDrive - The University of the West Indies\repo_datagroup\repo_p151\covidprofiles_002_initialprep_v5.do`<br>
 
 On importation, the data include information on all countries (Admin0 data) and many country sub-regions (Admin1 and Admin2 level data). This algorithm restricts our data to our 20 CARICOM member states and our chosen comparator countries. These countries are listed in the table below. The algorithm assigns the associated ISO-3 text code for each country. Finally, the algorithm performs minor cleaning related to missing COVID-19 case-number entries early in the outbreak for some countries. The missing entries are usually days with `zero` case counts. This completion is important to ensure that the count of days since first case (reported in country-level briefings) is accurate. 
 
@@ -62,7 +60,6 @@ On importation, the data include information on all countries (Admin0 data) and 
 
 **3. Calculation of Global Macros**<br>
 Stata file: `covidprofiles_003_metrics_v5.do`<br>
-Filepath: `X:\OneDrive - The University of the West Indies\repo_datagroup\repo_p151\covidprofiles_003_metrics_v5.do`<br>
 
 This algorithm creates a series of global metrics that are then used as dynamic items of information, mostly used in the graphical displays and in the auto-generated PDFs. The macros include things like scalar values for new cases and new deaths over past 24 hours in each country, cumulative cases and deaths in each country, date of first confirmed case, and so on. The global macros we currently use in the various outputs are given below. <br> 
 
