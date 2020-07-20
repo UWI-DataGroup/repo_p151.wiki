@@ -20,6 +20,26 @@ do "`logpath'\covidprofiles_007_slides"
 do "`logpath'\covidprofiles_008_weeklysummary_v5"
 ```
 
-**2. Move generated PDF files to a shared space
-Since early April, Prof Hambleton has been auto-generating a new folder each day 
+**2. Move generated PDF files to a shared space**<br>
+Since early April, Prof Hambleton has been auto-generating a new folder on his PC each day using the following code. This code is at the start of each of the following `do` files (every `do` file that generates a PDF output):<br>
+   * *Country briefings:* `covidprofiles_004_country_v5.do`<br>
+   * *Regional briefings:* `covidprofiles_005_region1_v5.do`<br>
+   * *Regional heatmaps:* `covidprofiles_006_region2_v5.do`<br>
+   * *Weekly summary:* `covidprofiles_008_weeklysummary_v5.do`<br>
+   * *Presentation slides:* `covidprofiles_007_slides.do`<br>
+
+The code for folder auto-generation can be found in the header of these `do` files. The code for *01 country_summaries* is presented below. For regional reports, create a parent folder as *02 regional_summaries*. For presentations, create parent folder as *03 presentations*. For weekly summaries, create parent folder as *05 weekly summary*.
+
+```php
+** ! Record today's date 
+     local c_date = c(current_date)
+     local today = lower(subinstr("`c_date'", " ", "_", .))
+** ! Save Reports to new folder
+** ! This contains a local Windows-specific location (change as necessary)
+     local parent "C:\Users\Ian Hambleton\Sync\Link_folders\COVID19 Surveillance Updates\01 country_summaries"
+     cap mkdir "`parent'\\`today'
+     local syncpath "C:\Users\Ian Hambleton\Sync\Link_folders\COVID19 Surveillance Updates\01 country_summaries\\`today'"
+```
+
+
 
