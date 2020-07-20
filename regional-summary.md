@@ -1,4 +1,5 @@
 ### Regional Briefing.
+Stata file: `covidprofiles_005_region1_v5.do`<br>
 Every morning we post a summary regional situation update for all 20 Caribbean countries and territories: 15 CARICOM member states and 5 Associate members. The 20 countries included in our summary regional briefing are as follows:
 
 <details><summary> 
