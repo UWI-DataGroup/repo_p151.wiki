@@ -64,4 +64,52 @@ On importation, the data include information on all countries (Admin0 data) and 
 Stata file: `covidprofiles_003_metrics_v5.do`<br>
 Filepath: `X:\OneDrive - The University of the West Indies\repo_datagroup\repo_p151\covidprofiles_003_metrics_v5.do`<br>
 
+This algorithm creates a series of global metrics that are then used as dynamic items of information, mostly used in the graphical displays and in the auto-generated PDFs. The macros include things like scalar values for new cases and new deaths over past 24 hours in each country, cumulative cases and deaths in each country, date of first confirmed case, and so on. The global macros we currently use in the various outputs are given below. <br> 
+
+<details><summary> 
+
+**Available Global Macros**</summary>
+
+| **macro name** | **macro description** |
+|----------|--------------------------------------------------------|
+| **OVERALL** | **SINGLE VALUE FOR WHOLE REGION** |
+| m01 | Cumulative number of confirmed cases|
+| m02 | Cumulative number of confirmed deaths |
+| m03 | Date of first confirmed case |
+| m04 | Date of first confirmed death |
+| m05 | Number of days since first confirmed case |
+| m06 | Number of days since first confirmed death |
+| m60 | Number of new confirmed cases in past -- 1-day |
+| m61 | Number of new confirmed deaths in past -- 1-day |
+| m62 | Number of new confirmed cases in past -- 7-days |
+| m63 | Number of new confirmed deaths in past -- 7-days |
+| m64 | Number of new confirmed cases in past -- 14-days |
+| m65 | Number of new confirmed deaths in past -- 14-days |
+| m66 | Number of new confirmed cases in past -- 21-days |
+| m67 | Number of new confirmed deaths in past -- 21-days |
+| **COUNTRY-LEVEL** | **VALUE FOR EACH COUNTRY ISO CODE (AIA, ATG, BHS, etc)** |
+| m01_[iso] | Cumulative number of confirmed cases |
+| m02_[iso] | Cumulative number of confirmed deaths |
+| m03_[iso] | Date of first confirmed case |
+| m04_[iso] | Date of first confirmed death |
+| m05_[iso] | Number of days since first confirmed case  |
+| m06_[iso] | Number of days since first confirmed death |
+| m60_[iso] | Confirmed cases in past 1-day |
+| m61_[iso] | Confirmed deaths in past 1-day |
+| m62_[iso] | Confirmed cases in past 7-days |
+| m63_[iso] | Confirmed deaths in past 7-days |
+| m64_[iso] | Confirmed cases in past 14-days  |
+| m65_[iso] | Cconfirmed deaths in past 14-days |
+| m66_[iso] | Confirmed cases in past 21-days  |
+| m67_[iso] | Confirmed deaths in past 21-days |</details>
+| **CARICOM** | **VALUE FOR 20 CARICOM COUNTRIES** |
+| m01caricom | Cumulative number of confirmed cases |
+| m02caricom | Cumulative number of confirmed deaths |
+| m60caricom | Confirmed cases in past 1-day |
+| m61caricom | Confirmed deaths in past 1-day |
+| m62caricom | Confirmed cases in past 7-days |
+| m63caricom | Confirmed deaths in past 7-days |
+| m64caricom | Confirmed cases in past 14-days  |
+| m65caricom | Cconfirmed deaths in past 14-days |
+| m66caricom | Confirmed cases in past 21-days | <br>
 
