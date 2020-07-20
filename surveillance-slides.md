@@ -1,5 +1,5 @@
 Stata file: `covidprofiles_007_slides.do`<br>
-Many of the summary statistics and graphics produced for our various COVID-19 briefings are brought together in 31 slides for use in presentations. The slides acn be used as is (in DF format) or the graphics copied and pasted into preferred presentation software (eg MS PowerPoint).
+Many of the summary statistics and graphics produced for our various COVID-19 briefings are brought together in 31 slides for use in presentations. The slides can be used as is (in PDF format) or the graphics copied and pasted into preferred presentation software (eg MS PowerPoint).
 
 <details><summary> 
 
@@ -47,7 +47,7 @@ The algorithm has two distinct blocks, and we summarise each of these blocks bel
 * Recording further metrics for use in the PDF output 
 
 #### *Block 2: Structuring the daily briefing as a PDF file*<br>
-Using the `putpdf` suite of commands, we format and generate 31 PDF pages for these presentation slides. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. Additional commentary is available in the algorithm itself. New PDF files are created each day using the following filename structure:
+Using the `putpdf` suite of commands, we format and generate 31 PDF pages for these presentation slides. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. Additional commentary is available in the algorithm itself. A new PDF file is created each day using the following filename structure:
 
 ```python
 ** Stata code to assign filename by iso code and by current date 
