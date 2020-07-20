@@ -46,3 +46,17 @@ The daily briefing is structured as follows:
 
 </details>
 
+#### The Algorithm<br>
+The algorithm has three distinct blocks, and we summarise each of these blocks below:
+* __Block 1:__ final data preparation
+* __Block 2:__ Producing the graphics
+* __Block 3:__ Structuring the daily briefing as a PDF file
+
+#### *Block 1: Final data preparation*<br>
+XXX
+
+#### *Block 2: Producing the graphics*<br>
+XXX
+
+#### *Block 3: Structuring the daily briefing as a PDF file*<br>
+XXX
