@@ -47,12 +47,12 @@ The algorithm has two distinct blocks, and we summarise each of these blocks bel
 * Recording further metrics for use in the PDF output 
 
 #### *Block 2: Structuring the daily briefing as a PDF file*<br>
-Using the `putpdf` suite of commands, we format and generate a one-page PDF file for these presentation slides. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. An `if` and `elseif` structure is included in the `putpdf` commands to list each country (but only those countries) with 1 or more confirmed case in the past 7 days. Additional commentary is available in the algorithm itself. New PDF files are created each day using the following filename structure:
+Using the `putpdf` suite of commands, we format and generate 31 PDF pages for these presentation slides. The many `putpdf` sub-commands are used to format every aspect of the PDF layout. Additional commentary is available in the algorithm itself. New PDF files are created each day using the following filename structure:
 
 ```python
 ** Stata code to assign filename by iso code and by current date 
 local c_date = c(current_date)
 local date_string = subinstr("`c_date'", " ", "", .)
-putpdf save "`syncpath'/covid19_weeklysummary_version5_`date_string'", replace
+putpdf save "`syncpath'/covid19_uwi_slides_`date_string'", replace
 ```
 
