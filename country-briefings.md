@@ -33,7 +33,7 @@ Every morning we post a situation update for 20 Caribbean countries and territor
 The daily briefing is structured as follows:
 * A header, giving date of briefing and contact information
 * The aim of the briefing
-* A Table, summarising the numbers of confirmed OVID-19 cases and deaths in the country
+* A Table, summarising the numbers of confirmed COVID-19 cases and deaths in the country
 * A graph, showing cumulative number of confirmed cases and deaths in the country
 * A second graph, comparing the growth of the confirmed cases over time, against international comparators<br>
 <br>
