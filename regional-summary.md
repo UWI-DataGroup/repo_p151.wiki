@@ -33,7 +33,7 @@ Every morning we post a summary regional situation update for all 20 Caribbean c
 The regional briefing is structured as follows, with a separate section for the 6 United Kingdom Overseas Territories:
 * A header, giving date of briefing and contact information
 * The aim of the briefing
-* A Table, summarising the numbers of confirmed OVID-19 cases and deaths across the region
+* A Table, summarising the numbers of confirmed COVID-19 cases and deaths across the region
 * 1 row per country - summarising confirmed cases, confirmed deaths, and case growth rate
 <br>
   
