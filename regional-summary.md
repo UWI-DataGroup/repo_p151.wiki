@@ -4,7 +4,7 @@ Every morning we post a summary regional situation update for all 20 Caribbean c
 
 <details><summary> 
 
-**Countries and Territories with a Daily Surveillance Briefing**</summary>
+**Countries and Territories with a Regional Surveillance Briefing**</summary>
 
 | **ISO code** | **Country** | **CARICOM member type** |
 |----------|--------------------------------------------------------|-------|
