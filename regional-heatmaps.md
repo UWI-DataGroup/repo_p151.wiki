@@ -64,7 +64,7 @@ The algorithm has three distinct blocks, and we summarise each of these blocks b
 #### *Block 1: Final data preparation*<br>
 * Create rectangular dataset for heatmap visual, using `fillin` 
 * The code is re-formatted using `reshape long` (long by country, by date, and by outcome type: _cases_ and _deaths_) 
-* Create some additional `global macros` to automate heatmap legend binwidths that widen over time as cases or death increase over time
+* Create some additional `global macros` to automate heatmap legend binwidths that widen over time as cases or deaths increase over time
 
 #### *Block 2: Producing the graphics*<br>
 The algorithm produces _five_ heatmaps, all using the user contributed `heatplot` command.
