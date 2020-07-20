@@ -20,6 +20,30 @@ do "`logpath'\covidprofiles_007_slides"
 do "`logpath'\covidprofiles_008_weeklysummary_v5"
 ```
 
+The `do` file `covidprofiles_001_readdata_owid_v5.do` includes the following code block, which checks for the existence of the latest COVID-19 source data. An error message is displayed if the latest data are not yet available, and the algorithm stops.
+
+```php
+** Does data for latest data exist?
+** IF NOT - stop program, and report error code
+   preserve
+      use "`datapath'\version01\1-input\count_owid", clear
+      local t1 = c(current_date)
+      gen today = d("`t1'")
+      format today %tdNN/DD/CCYY
+      rename date date_orig 
+      gen date = date(date_orig, "YMD", 2020)
+      format date %tdNN/DD/CCYY
+      drop date_orig
+      order date 
+      egen today_dataset = max(date)
+      format today_dataset %tdNN/DD/CCYY
+      if (today_dataset < today ) {
+         dis as error "The data for today ($S_DATE) are not yet available."
+         exit 301
+      }
+   restore 
+```
+
 **2. Move generated PDF files to a shared space**<br>
 Since early April, Prof Hambleton has been auto-generating a new folder on his PC each day using the following code. This code is at the start of each of the following `do` files (every `do` file that generates a PDF output):<br>
    * *Country briefings:* `covidprofiles_004_country_v5.do`<br>
@@ -28,18 +52,40 @@ Since early April, Prof Hambleton has been auto-generating a new folder on his P
    * *Weekly summary:* `covidprofiles_008_weeklysummary_v5.do`<br>
    * *Presentation slides:* `covidprofiles_007_slides.do`<br>
 
-The code for folder auto-generation can be found in the header of these `do` files. The code for *01 country_summaries* is presented below. For regional reports, create a parent folder as *02 regional_summaries*. For presentations, create parent folder as *03 presentations*. For weekly summaries, create parent folder as *05 weekly summary*.
+The code for folder auto-generation can be found in the header of these `do` files. The code for *01 country_summaries* is presented below. For regional reports, create a parent folder as *02 regional_summaries*. For presentations, create parent folder as *03 presentations*. For weekly summaries, create parent folder as *05 weekly summary*. Ideally, the folders will be linked to an online file repository, such as Google Drive, MS OneDrive, or similar. The files can then be copied from this location and uploaded to the [COVID-19 surveillance website](https://moodle.caribdata.org/lms/).
 
 ```php
 ** ! Record today's date 
      local c_date = c(current_date)
      local today = lower(subinstr("`c_date'", " ", "_", .))
 ** ! Save Reports to new folder
-** ! This contains a local Windows-specific location (change as necessary)
+** ! This contains a local Windows-specific location (change as needed)
      local parent "C:\Users\Ian Hambleton\Sync\Link_folders\COVID19 Surveillance Updates\01 country_summaries"
      cap mkdir "`parent'\\`today'
      local syncpath "C:\Users\Ian Hambleton\Sync\Link_folders\COVID19 Surveillance Updates\01 country_summaries\\`today'"
 ```
 
+**3. Surveillance maintenance / housekeeping**<br>
+Certain aspects of the code must be monitored, and updated from time to time to keep the code clean and current. I would recommend doing this housekeeping once a week, perhaps on the same before the weekly email is sent (so each Wednesday as the email is sent each Thursday morning - see below for more information on this weekly email). Weekly housekeeping jobs include:
+
+| **Job** | **Applies to** | Description |
+|--------|----------|----------|
+| Country Y-axis values| `covidprofiles_004_country_v5.do`| The growth curve graphic including international comparators includes pre-specified y-axis  values that may occassionally need updating. This can be adapted in the `do` file `graph twoway` command (after the comment *Graphic 2* |
+| Heatmap X-axis dates| `covidprofiles_006_region2_v5.do`| Heatmap includes latest available date on far-right of x-axis. This latest date increases by 1-day each morning. From time to time, add an extra date onto x-axis to keep appropriate date spacing between dates (10-day or 1-month spacing depending on heatmap) |
+| Heatmap legends| `covidprofiles_006_region2_v5.do`| The heatmap legends may from time to time need updating to best reflect the numbers in those countries with the highest numbers of reported cases and deaths. These legends can be adapted within the `heatplot` commands. |
+| Weekly Summary  | `covidprofiles_008_weeklysummary_v5.do` | Much of this weekly summary is automated, and this was originally done to semi-automate the email circulation each Thursday. However, the interpretation will need updating from time to time, and I recommend that you read the weekly summary each week (suggest each Wednesday) to assess whether it needs alteration |
 
 
+
+**4. Weekly email to COVID-19 email circulation**<br>
+Each Thursday, an email should be sent to a circulation of personnel from UWI, CDEMA, CARPHA, PAHO< CARICOM and elsewhere. People on this list are all involved in some way in the regional response. Professor Hambleton has been sending this email since early April, and will forward a broad outline of the email. Each week, the text in the weekly summary PDF can be pasted into the email as a summary of the COVID-19 outbreak across the CARICOM members over the past 7 days. A copy of the email from early July is below.
+
+<details><summary> 
+
+**_The weekly email in July looked like this_** </summary>
+
+![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_weekly_email.jpg)
+
+</details>
+
+You should use BCC (not To or CC) to include everyone in the list. You should check the text of the weekly summary for accuracy each week *before* you send the email. 
