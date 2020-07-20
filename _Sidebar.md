@@ -8,5 +8,3 @@
     - [Regional heatmaps](https://github.com/UWI-DataGroup/repo_p151/wiki/regional-heatmaps)
     - [Presentation slides](https://github.com/UWI-DataGroup/repo_p151/wiki/surveillance-slides)
 - [Running the surveillance](https://github.com/UWI-DataGroup/repo_p151/wiki/Running-the-surveillance)
-- [Checking the surveillance](https://github.com/UWI-DataGroup/repo_p151/wiki/Checking-the-surveillance)
-- [Adding new outputs](https://github.com/UWI-DataGroup/repo_p151/wiki/Adding-new-outputs)
