@@ -1,4 +1,5 @@
 ### Regional Heatmaps.
+Stata file: `covidprofiles_006_region2_v5.do`<br>
 Every morning we post a regional heatmaps briefing including all 20 Caribbean countries and territories: 15 CARICOM member states and 5 Associate members. The 20 countries included in our regional heatmape are as follows:
 
 <details><summary> 
