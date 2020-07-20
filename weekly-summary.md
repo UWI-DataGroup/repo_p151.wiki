@@ -1,4 +1,3 @@
-### Weekly Summary.
 Stata file: `covidprofiles_008_weeklysummary_v5.do`<br>
 Every morning we post a written summary of the past 7 days for all CARICOM countries. The 20 countries that are included in this weekly summary are as follows:
 
