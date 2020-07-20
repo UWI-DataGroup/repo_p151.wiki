@@ -4,7 +4,7 @@ Every morning we post a regional heatmaps briefing including all 20 Caribbean co
 
 <details><summary> 
 
-**Countries and Territories with a Daily Surveillance Briefing**</summary>
+**Countries and Territories with a Regional Heatmaps Briefing**</summary>
 
 | **ISO code** | **Country** | **CARICOM member type** |
 |----------|--------------------------------------------------------|-------|
