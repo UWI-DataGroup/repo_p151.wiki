@@ -40,13 +40,13 @@ The regional briefing is structured as follows, with a separate section for the 
 <details><summary> 
 
 **The Regional Briefing looks like this** </summary>
-*Page 1*
+*__Page 1__*
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_regional_briefing_Page_1_20p.jpg)
-*Page 2*
+*__Page 2__*
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_regional_briefing_Page_2_20p.jpg)
-*Page 3*
+*__Page 3__*
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_regional_briefing_Page_3_20p.jpg)
-*Page 4*
+*__Page 4__*
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_regional_briefing_Page_4_20p.jpg)
 
 </details>
