@@ -1,5 +1,5 @@
 Stata file: `covidprofiles_004_country_v5.do`<br>
-Every morning we post a situation update for 20 Caribbean countries and territories: 15 CARICOM member states and 5 Associate members. The 20 countries that have a daily briefing is as follows:
+Every morning we post a situation update for 20 Caribbean countries and territories: 15 CARICOM member states and 5 Associate members. The 20 countries that have a daily briefing are as follows:
 
 <details><summary> 
 
@@ -40,7 +40,7 @@ The daily briefing is structured as follows:
   
 <details><summary> 
 
-**Each Daily Briefing looks like this** </summary>
+**Each Daily Briefing looks something like this** </summary>
 
 ![Daily Briefing](https://github.com/UWI-DataGroup/repo_p151/blob/Caribbean-COVID19-surveillance-version3/example_daily_briefing_20p.jpg)
 
